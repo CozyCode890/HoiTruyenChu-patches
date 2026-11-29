@@ -37,7 +37,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v2.2.4](https://github.com/CozyCode890/HoiTruyenChu-patches/releases/tag/v2.2.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;9 patches total
+> **[v2.2.5](https://github.com/CozyCode890/HoiTruyenChu-patches/releases/tag/v2.2.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;9 patches total
 <details open>
 <summary>📦 iTruyenChu&nbsp;&nbsp;•&nbsp;&nbsp;9 patches</summary>
 <br>
@@ -51,14 +51,14 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Auto sync reading history](#auto-sync-reading-history) | Automatically syncs your reading history on app start, after logging in, and when returning after more than 5 minutes, merging other devices' progress with book titles and saving free chapters 1–50 to your account. Also lets the "Đồng bộ" button work with an empty bookshelf and keeps deleted history books from returning. |  |
+| [Auto sync reading history](#auto-sync-reading-history) | Automatically syncs your reading history on app start, after logging in, and when returning after more than 5 minutes, merging other devices' progress with book titles and saving free chapters 1–50 to your account. Also lets the "Đồng bộ" button work with an empty bookshelf, keeps book titles when using the "Đồng Bộ Truyện" button of the account tab, and keeps deleted history books from returning. |  |
 | [Background reading](#background-reading) | Keeps reading aloud and advancing to the next chapter when the screen is off or the app is in the background. |  |
 | [Fix Google login](#fix-google-login) | Fixes "Đăng nhập với Google" failing with an error. Required for Google sign-in to work on this app version. |  |
 | [Remember listening speed](#remember-listening-speed) | Remembers your chosen reading speed across app restarts instead of resetting to 1x, using one speed for all books. Replaces the speed menu with a YouTube-style slider and customizable quick-select buttons. |  |
 | [Resume listening position](#resume-listening-position) | Returns to the last line you listened to when reopening a book from your bookshelf or "Đọc truyện". Can highlight the line, ask before resuming, or start reading automatically. |  |
 | [Show chapter titles](#show-chapter-titles) | Shows real chapter titles instead of "Vô Đề Mục" in the chapter list, reader, and TTS by reading the title from each chapter's opening line. Titles are cached on your device and do not require logging in. |  |
 | [TTS media controls](#tts-media-controls) | Shows live reading status and chapter progress (Dòng x/y) on the lock screen and media notification, with working play/pause and chapter skip buttons. Also fixes the voice bar's previous-chapter button. |  |
-| [TTS reliability](#tts-reliability) | Fixes text-to-speech stopping after calls or failing to play, lets you pick a TTS engine and Vietnamese voice, applies speed changes immediately, and resumes from the exact word where reading stopped. Also reads "~" and "..." more naturally with a short pause. |  |
+| [TTS reliability](#tts-reliability) | Fixes text-to-speech stopping after calls or failing to play, lets you pick a TTS engine and Vietnamese voice, applies speed changes immediately, and resumes from the exact word where reading stopped. Also reads "~" and "..." more naturally with a short pause, and reads words split with a hyphen ("n-gười c-hết") as the word. |  |
 | [Tap a line to listen from it](#tap-a-line-to-listen-from-it) | Lets you tap any line in vertical reading mode to jump the voice reading there, pause, or start from that word. Scrolling manually pauses auto-follow and shows a "Về dòng đang đọc" button, with customizable tap and scroll behaviors in settings. |  |
 
 </details>
