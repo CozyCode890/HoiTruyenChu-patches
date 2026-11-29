@@ -174,17 +174,37 @@ class Device:
         self.shell(f"input tap {x} {y}")
 
     def swipe_up(self, frac=0.45):
+        """Scrolls the content down (finger moves up). Slow, so lists do not fling past the target."""
         w, h = self.size
-        self.shell(f"input swipe {w // 2} {int(h * 0.75)} {w // 2} {int(h * (0.75 - frac))} 500")
+        self.shell(f"input swipe {w // 2} {int(h * 0.75)} {w // 2} {int(h * (0.75 - frac))} 900")
+
+    def swipe_down(self, frac=0.3):
+        w, h = self.size
+        self.shell(f"input swipe {w // 2} {int(h * 0.35)} {w // 2} {int(h * (0.35 + frac))} 900")
 
     def back(self):
         self.shell("input keyevent 4")
 
+    def dismiss_system_dialog(self, nodes):
+        """Taps away a system dialog over the app (e.g. "Viewing full screen - Got it" the first time
+        an app goes full screen on a new device). @return True if one was dismissed."""
+        for n in nodes:
+            if n.get("package", "").startswith("com.android.systemui") or n.get("package") == "android":
+                if re.match(r"^(Got it|OK|Allow|Đã hiểu|Cho phép)$", n.get("text") or "", re.I):
+                    self.tap_node(n)
+                    time.sleep(1)
+                    return True
+        return False
+
     def wait_text(self, pattern, timeout=30, scroll=False):
         """Waits until a node matches pattern (scrolling down if asked). @return the node or None."""
+        rx = re.compile(pattern)
         end = time.time() + timeout
         while time.time() < end:
-            found = self.find(pattern)
+            nodes = self.nodes()
+            if self.dismiss_system_dialog(nodes):
+                continue
+            found = [n for n in nodes if rx.search(n.get("text") or "") or rx.search(n.get("content-desc") or "")]
             if found:
                 return found[0]
             if scroll:
@@ -280,18 +300,24 @@ def open_settings(dev):
 
 
 def switch_state(dev, label):
-    """checked value of the Switch on the row of label (the Switch is the row's checkable node)."""
-    root = dev.dump()
-    nodes = dev.nodes(root)
-    target = next((n for n in nodes if (n.get("text") or "") == label), None)
-    if target is None:
-        return None, None
-    # The row's switch: the checkable node whose vertical span overlaps the label's.
-    y = (target.box[1] + target.box[3]) // 2
-    switches = [n for n in nodes if n.get("checkable") == "true" and n.box[1] - 80 <= y <= n.box[3] + 80]
-    if not switches:
-        return None, target
-    return switches[0].get("checked") == "true", switches[0]
+    """checked value of the Switch on the row of label (the Switch is the row's checkable node).
+    The row may have scrolled out of view (a list still moving after a swipe): look again, scrolling
+    back and forth."""
+    for attempt in range(7):
+        time.sleep(1)
+        nodes = dev.nodes()
+        target = next((n for n in nodes if (n.get("text") or "") == label), None)
+        if target is not None:
+            # The row's switch: the checkable node whose vertical span overlaps the label's.
+            y = (target.box[1] + target.box[3]) // 2
+            switches = [n for n in nodes if n.get("checkable") == "true" and n.box[1] - 80 <= y <= n.box[3] + 80]
+            if switches:
+                return switches[0].get("checked") == "true", switches[0]
+        if attempt in (1, 2):
+            dev.swipe_down()
+        elif attempt >= 3:
+            dev.swipe_up(0.3)
+    return None, None
 
 
 def scenario_settings(dev, step):
@@ -390,10 +416,16 @@ def scenario_reader(dev, step):
         dev.shot("reader-open")
         return
     dev.shot("reader")
-    dev.tap_text("^" + T_READER_AUDIO + "$", 10)
-    time.sleep(3)
-    button = play_button(dev)
-    if not step.check(button is not None, "reader: voice bar with a play button", "Audio -> voice bar"):
+    button, taps = None, 0
+    for taps in range(1, 4):  # the reader may ignore a tap while it is still loading the chapter
+        dev.tap_text("^" + T_READER_AUDIO + "$", 10)
+        end = time.time() + 8
+        while button is None and time.time() < end:
+            time.sleep(1.5)
+            button = play_button(dev)
+        if button is not None:
+            break
+    if not step.check(button is not None, "reader: voice bar with a play button", f"Audio -> voice bar ({taps} tap(s))"):
         dev.save_ui("voice-bar")
         return
     since = dev.log_lines()
@@ -492,6 +524,8 @@ def main():
     if not step.check(state.strip() == "device", "device ready", f"{args.serial}: {state.strip()}"):
         step.finish()
     dev.screen_size()
+    # A new device shows "Viewing full screen - Got it" over the app the first time it goes full screen.
+    dev.shell("settings put secure immersive_mode_confirmations confirmed")
     ok, detail = dev.install(args.apk)
     if not step.check(ok, "install the patched APK", detail.splitlines()[-1] if detail else ""):
         step.finish()
