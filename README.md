@@ -12,6 +12,20 @@ Every [release](https://github.com/CozyCode890/HoiTruyenChu-patches/releases/lat
 (`itruyenchu-<app version>-patched-<release>.apk`), built by CI with Morphe Manager's default key, so it installs
 over an app patched with Morphe Manager.
 
+### Updates with Obtainium
+
+[Obtainium](https://github.com/ImranR98/Obtainium) installs the APK of each new release and tells you when there is
+an update. Tap the button on the phone (with Obtainium installed) to add the app with the right settings:
+
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.ngoctieucac.itruyenchu%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FCozyCode890%2FHoiTruyenChu-patches%22%2C%22author%22%3A%22CozyCode890%22%2C%22name%22%3A%22iTruyenChu%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22patched%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22iTruyenChu%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22CozyCode890%5C%22%7D%22%7D">
+  <img src=".github/assets/add-to-obtainium.svg" alt="Add to Obtainium" height="48">
+</a>
+
+Or add it by hand in Obtainium: source URL `https://github.com/CozyCode890/HoiTruyenChu-patches`, keep pre-releases
+off (the `app-source` release holds the original app), APK filter `patched`, and turn off version detection
+("Reconcile version string with version detected from OS"): the release number (e.g. v2.2.5) is not the app's
+version (3.0.0).
+
 ### How to use these patches
 
 Click the button below, or manually add this repo url to Morphe Manager: https://github.com/CozyCode890/HoiTruyenChu-patches

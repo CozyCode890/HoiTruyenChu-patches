@@ -366,7 +366,7 @@ public class SyncLogicTest {
                     .put("chapterTitle", "");
             JSONArray items = new JSONArray().put(item);
 
-            int filled = AutoSyncPatch.fillBookInfo(items);
+            int filled = AutoSyncPatch.fillBookInfo(items, 5_000, true);
             assertEq(1, filled, "fillBookInfo return count");
             assertEq("Truyện S1", item.getString("title"), "filled title");
             assertEq(120, item.getInt("totalChapter"), "filled totalChapter");
@@ -396,7 +396,7 @@ public class SyncLogicTest {
                     .put("chapterTitle", "Chương 50");
             JSONArray items = new JSONArray().put(item);
 
-            int filled = AutoSyncPatch.fillBookInfo(items);
+            int filled = AutoSyncPatch.fillBookInfo(items, 5_000, true);
             assertEq(1, filled, "totalChapter updated");
             assertEq("Truyện Local S2", item.getString("title"), "local title not overwritten");
             assertEq(200, item.getInt("totalChapter"), "totalChapter updated to 200");
@@ -416,7 +416,7 @@ public class SyncLogicTest {
                     .put("chapterTitle", "");
             JSONArray items = new JSONArray().put(item);
 
-            int filled = AutoSyncPatch.fillBookInfo(items);
+            int filled = AutoSyncPatch.fillBookInfo(items, 5_000, true);
             assertEq(0, filled, "nothing fetched on 404");
             assertEq(77, item.getInt("totalChapter"), "totalChapter falls back to currentChapter");
         } finally {
@@ -442,7 +442,7 @@ public class SyncLogicTest {
                     .put("chapterTitle", "");
             JSONArray items = new JSONArray().put(item);
 
-            int filled = AutoSyncPatch.fillBookInfo(items);
+            int filled = AutoSyncPatch.fillBookInfo(items, 5_000, true);
             assertEq(1, filled, "filled via fallback host");
             assertEq("Fallback S4", item.getString("title"), "title from fallback host");
             assertEq(80, item.getInt("totalChapter"), "totalChapter from fallback host");
@@ -470,7 +470,7 @@ public class SyncLogicTest {
                     .put("chapterTitle", "");
             JSONArray items = new JSONArray().put(item);
 
-            int filled = AutoSyncPatch.fillBookInfo(items);
+            int filled = AutoSyncPatch.fillBookInfo(items, 5_000, true);
             assertEq(1, filled, "plain chapter list filled");
             assertEq("Chương 10: Khởi đầu", item.getString("chapterTitle"), "plain JSON chapterTitle");
         } finally {
