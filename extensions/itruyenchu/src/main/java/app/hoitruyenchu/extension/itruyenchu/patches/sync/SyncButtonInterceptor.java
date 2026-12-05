@@ -6,8 +6,6 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import okhttp3.MediaType;
 import okhttp3.Request;
@@ -21,19 +19,12 @@ import app.hoitruyenchu.extension.itruyenchu.patches.shared.HtcSettings;
 import okhttp3.Interceptor;
 
 /**
- * <ul>
- *   <li>Notices when the app downloads a free chapter ({@code STATIC_URL/free/{slug}/chuong-{n}.txt},
- *       chapters 1-50), which the server never sees, and lets {@link AutoSyncPatch} record it.
- *       The request itself is not changed.</li>
- *   <li>The "Đồng bộ" button of the history screen posts the local history to
- *       {@code POST /users/sync-books}, which now always fails with HTTP 500. The request is sent to
- *       {@code POST /users/sync-books-new} instead and the answer is turned into what the button
- *       expects (see {@link AutoSyncPatch#onSyncButton}).</li>
- * </ul>
+ * The "Đồng bộ" button of the history screen posts the local history to {@code POST /users/sync-books},
+ * which now always fails with HTTP 500. The request is sent to {@code POST /users/sync-books-new} instead
+ * and the answer is turned into what the button expects (see {@link AutoSyncPatch#onSyncButton}).
  */
-final class FreeChapterInterceptor implements Interceptor {
+final class SyncButtonInterceptor implements Interceptor {
     private static final String TAG = "HTC-Sync";
-    private static final Pattern FREE_CHAPTER = Pattern.compile("^/free/([^/]+)/chuong-(\\d+)\\.txt$");
     private static final String SYNC_BUTTON_PATH = "/users/sync-books";
     /** Field of the request body: "newest" or "oldest" first, the order wanted for the answer. */
     static final String ORDER_FIELD = "htcOrder";
@@ -47,18 +38,7 @@ final class FreeChapterInterceptor implements Interceptor {
             Response replaced = syncButton(chain, request);
             if (replaced != null) return replaced;
         }
-        Response response = chain.proceed(request);
-        try {
-            if ("GET".equals(request.method()) && response.isSuccessful()) {
-                Matcher matcher = FREE_CHAPTER.matcher(path);
-                if (matcher.matches()) {
-                    AutoSyncPatch.onFreeChapterLoaded(matcher.group(1), Integer.parseInt(matcher.group(2)));
-                }
-            }
-        } catch (Throwable ignored) {
-            // Never break the app's request.
-        }
-        return response;
+        return chain.proceed(request);
     }
 
     /** @return the answer for the sync button, or null to send the original request. */
